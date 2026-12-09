@@ -6,7 +6,8 @@
   "roles": [
    "issuer",
    "approver"
-  ]
+  ],
+  "clock_skew": 0.5
  },
  "host-1": {
   "kid": "host-1",
@@ -32,7 +33,8 @@
    "host"
   ],
   "operator": "did:aria:acme.example:org",
-  "controller": "did:aria:acme.example:hiring-agent"
+  "controller": "did:aria:acme.example:hiring-agent",
+  "clock_skew": 0.5
  },
  "aria-scheduling-agent-host": {
   "kid": "aria-scheduling-agent-host",
@@ -42,7 +44,8 @@
    "host"
   ],
   "operator": "did:aria:acme.example:org",
-  "controller": "did:aria:acme.example:scheduling-agent"
+  "controller": "did:aria:acme.example:scheduling-agent",
+  "clock_skew": 0.5
  },
  "aria-reminder-agent-host": {
   "kid": "aria-reminder-agent-host",
@@ -82,6 +85,193 @@
    "observer"
   ],
   "operator": "did:aria:calendar-saas.example:org",
+  "controller": "service:calendar.acme.example",
+  "clock_skew": 0.5
+ },
+ "aria-acme-gateway": {
+  "kid": "aria-acme-gateway",
+  "alg": "Ed25519",
+  "x": "695fb066c6a7af3a257e769fd1899c4f87fd4000d9f39dca742ff87bbad47998",
+  "roles": [
+   "observer"
+  ],
+  "operator": "did:aria:acme.example:org",
+  "controller": "service:gateway.acme.example",
+  "clock_skew": 0.5
+ },
+ "aria-acme-issuer": {
+  "kid": "aria-acme-issuer",
+  "alg": "Ed25519",
+  "x": "0bf259f64fd3b78cc1d659d20b526b1171d7c71aa643c10999e7762ea99c9b33",
+  "roles": [
+   "issuer"
+  ],
+  "operator": "did:aria:acme.example:org",
+  "controller": "did:aria:acme.example:org",
+  "clock_skew": 0.5
+ },
+ "aria-ats-operator": {
+  "kid": "aria-ats-operator",
+  "alg": "Ed25519",
+  "x": "05a519b93f5d260d0ba0fab36d699ad491f807afde9f97a8f44c8f83d5555f39",
+  "roles": [
+   "observer"
+  ],
+  "operator": "did:aria:ats-saas.example:org",
+  "controller": "did:aria:ats-saas.example:org",
+  "clock_skew": 0.5
+ },
+ "aria-ats-service": {
+  "kid": "aria-ats-service",
+  "alg": "Ed25519",
+  "x": "075296aafd362d42c8093e74a9ce97310b55dbba81408d5a52e803c89a8034d5",
+  "roles": [
+   "observer"
+  ],
+  "operator": "did:aria:ats-saas.example:org",
+  "controller": "service:ats.acme.example",
+  "clock_skew": 0.5
+ },
+ "aria-ats-service-no-skew": {
+  "kid": "aria-ats-service-no-skew",
+  "alg": "Ed25519",
+  "x": "12bb0f0de012245b8c00239fa06aae937a7485aca35c3bad2727c040b8e5c8d0",
+  "roles": [
+   "observer"
+  ],
+  "operator": "did:aria:ats-saas.example:org",
+  "controller": "service:ats.acme.example"
+ },
+ "aria-ats-service-on-acme-no-skew": {
+  "kid": "aria-ats-service-on-acme-no-skew",
+  "alg": "Ed25519",
+  "x": "a7f1a36977758675309d0399c38db5aa8d3bb642f5d583311d4a5e97aaeaaf92",
+  "roles": [
+   "observer"
+  ],
+  "operator": "did:aria:acme.example:org",
+  "controller": "service:ats.acme.example"
+ },
+ "aria-calendar-operator": {
+  "kid": "aria-calendar-operator",
+  "alg": "Ed25519",
+  "x": "44540a7403ff39c4f2cd21f8df6d61675a569236b110971168a5e597f713dfb3",
+  "roles": [
+   "observer"
+  ],
+  "operator": "did:aria:calendar-saas.example:org",
+  "controller": "did:aria:calendar-saas.example:org",
+  "clock_skew": 0.5
+ },
+ "aria-calendar-service-no-skew": {
+  "kid": "aria-calendar-service-no-skew",
+  "alg": "Ed25519",
+  "x": "ef7f5c4e5b7a23c14e0d91e5a529d2e57de6a9bdd3aea69090855e55aceab150",
+  "roles": [
+   "observer"
+  ],
+  "operator": "did:aria:calendar-saas.example:org",
   "controller": "service:calendar.acme.example"
+ },
+ "aria-emailer-operator": {
+  "kid": "aria-emailer-operator",
+  "alg": "Ed25519",
+  "x": "e05ed77d1fd907f8a187d9f111b21038b1e6b5238e7f636a95cf550fee424e18",
+  "roles": [
+   "observer"
+  ],
+  "operator": "did:aria:mail-saas.example:org",
+  "controller": "did:aria:mail-saas.example:org",
+  "clock_skew": 0.5
+ },
+ "aria-emailer-service": {
+  "kid": "aria-emailer-service",
+  "alg": "Ed25519",
+  "x": "e35fdb6ec94d560c13d8c236a0de88025ccb43bed2c993612c8dfc93bf16c3e4",
+  "roles": [
+   "observer"
+  ],
+  "operator": "did:aria:mail-saas.example:org",
+  "controller": "service:comm.acme.example",
+  "clock_skew": 0.5
+ },
+ "aria-emailer-service-no-skew": {
+  "kid": "aria-emailer-service-no-skew",
+  "alg": "Ed25519",
+  "x": "407d277169036e7155916c808b67fc5a8faff847913549498cd98d0a08506a37",
+  "roles": [
+   "observer"
+  ],
+  "operator": "did:aria:mail-saas.example:org",
+  "controller": "service:comm.acme.example"
+ },
+ "aria-emailer-service-on-acme-no-skew": {
+  "kid": "aria-emailer-service-on-acme-no-skew",
+  "alg": "Ed25519",
+  "x": "029d2f208c504a909d39664974ddd24f3e9181e8e9d7188afcce9136e520a00d",
+  "roles": [
+   "observer"
+  ],
+  "operator": "did:aria:acme.example:org",
+  "controller": "service:comm.acme.example"
+ },
+ "aria-scheduling-agent-host-no-skew": {
+  "kid": "aria-scheduling-agent-host-no-skew",
+  "alg": "Ed25519",
+  "x": "3ce85af989b226e86b0217f196f0686b92ab56fe65dd115d14515487f5821056",
+  "roles": [
+   "host"
+  ],
+  "operator": "did:aria:acme.example:org",
+  "controller": "did:aria:acme.example:scheduling-agent"
+ },
+ "hr-lead": {
+  "kid": "hr-lead",
+  "alg": "Ed25519",
+  "x": "ad70b13104ea53adb29c0aec4b9499e0423ddc3d1357f6221e314534265450bf",
+  "roles": [
+   "issuer"
+  ],
+  "controller": "did:web:acme.example:people:hr-lead",
+  "clock_skew": 0.5
+ },
+ "hr-lead-no-skew": {
+  "kid": "hr-lead-no-skew",
+  "alg": "Ed25519",
+  "x": "252b20a1c9c1e01fb87f79b7c94bd0d28029f981d1297ed289b21db8629c9c65",
+  "roles": [
+   "issuer"
+  ],
+  "controller": "did:web:acme.example:people:hr-lead"
+ },
+ "hr-lead-on-acme": {
+  "kid": "hr-lead-on-acme",
+  "alg": "Ed25519",
+  "x": "91ec1af42c49ed1e93a16bf7e8cfff0b985797bdcc2505e38542ae17ecc14cf3",
+  "roles": [
+   "issuer"
+  ],
+  "operator": "did:aria:acme.example:org",
+  "controller": "did:web:acme.example:people:hr-lead",
+  "clock_skew": 0.5
+ },
+ "hr-lead-on-acme-no-skew": {
+  "kid": "hr-lead-on-acme-no-skew",
+  "alg": "Ed25519",
+  "x": "e791430e8e80da99af3d8c7cbc6156500495eec53091f6e98bb5bb4f2d4d52b8",
+  "roles": [
+   "issuer"
+  ],
+  "operator": "did:aria:acme.example:org",
+  "controller": "did:web:acme.example:people:hr-lead"
+ },
+ "issuer-1-no-skew": {
+  "kid": "issuer-1-no-skew",
+  "alg": "Ed25519",
+  "x": "df0138ec1d55993dde4e978a4d02678c6d09290efa67719b2eb0f8784ccdaae6",
+  "roles": [
+   "issuer",
+   "approver"
+  ]
  }
 }

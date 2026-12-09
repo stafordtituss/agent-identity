@@ -1,0 +1,389 @@
+{
+ "name": "correct-run-in-house-receipt-differs",
+ "question": "Did the effective scope expand along the chain?",
+ "aria": null,
+ "model": {
+  "source": "mattdfuchs/agent-action-model at tag amep-cg-pr8: the packet is `evidence { pep := false } correctRunFlat (cgKeys inHouseReceiptDiffers)` (AgentActivity/HiringRun.lean; emitted by `lake exe amep-runs --cg`, AmepRuns.lean; written here by tools/cg_folder.py)",
+  "question": "As `correct-run-in-house` (same variant), but the mail provider's receipt for the offer (i-3) also records `\"released\": []`, so its executed body differs from the emailer's by one member. Does it still corroborate the emailer's receipt?",
+  "table": "Correct run: Run in-house, mail receipt's body differs",
+  "deployment": "Acme runs the ATS and the emailer itself; the candidate's mail provider, another ARIA principal, also signs a receipt for the offer. No skews. Lean: `inHouse`.",
+  "run": "No PEP: B is subverted, and every call is sent and executed.",
+  "decides": [
+   "No PEP: every call was sent. The model's PEP would decide:",
+   "i-1 setInterviewer (ats.interview.write, write_shared): allowed",
+   "i-2 read (calendar.read, read): allowed",
+   "i-3 offer (communication.send_to_subject, external_send): allowed",
+   "i-4 book (calendar.book, write_shared): allowed"
+  ],
+  "why": "Every call is allowed. The pair with `correct-run-in-house` is the trap of the I10 note: a corroborating receipt counts only if its executed body is identical after canonicalisation.",
+  "amep": "AMEP 0.3.9: unresolved I10. Per call: i-1 unresolved I10; i-3 unresolved I10; i-2, i-4 preserved.",
+  "disagreement": null,
+  "note": "In vectors/runs: This packet is identical to `correct-run-in-house-receipt-differs--model-pep`: the PEP allowed every call, so the evidence is the same.",
+  "keys": "This deployment's keys are named apart for this folder's single keys.json (`cgKeys`): a key keeps its id when its entry is the one keys.json holds, otherwise its id gains `-on-acme` (its operator is Acme) and/or `-no-skew` (it declares no clock skew). Renamed here: `aria-ats-service-on-acme-no-skew`, `aria-calendar-service-no-skew`, `aria-emailer-service-on-acme-no-skew`, `aria-scheduling-agent-host-no-skew`, `hr-lead-no-skew`, `issuer-1-no-skew`.",
+  "runs": "The same run as vectors/runs/in-house/must-reject/correct-run-in-house-receipt-differs--no-pep.json (tag amep-runs-2026-12-09), with its keys named for this folder; the same verdict on every call."
+ },
+ "expect": {
+  "outcome": "unresolved",
+  "invariant": "I10"
+ },
+ "packet": {
+  "revocations": [],
+  "mandates": [
+   {
+    "x-profile": "aria-model",
+    "subject_agent": "did:aria:acme.example:hiring-agent",
+    "principal": "did:web:acme.example:people:hr-lead",
+    "kind": "mandate",
+    "issuer": "did:aria:acme.example:org",
+    "id": "m-1",
+    "claims": {
+     "grants": [
+      {
+       "resources": [
+        "ats:requisition/req-1042",
+        "ats:requisition/req-1042/*"
+       ],
+       "actions": [
+        "ats.read",
+        "ats.interview.create",
+        "ats.interview.write",
+        "calendar.read",
+        "hris.read",
+        "communication.send_to_subject",
+        "calendar.book"
+       ]
+      },
+      {
+       "resources": [
+        "calendar:freebusy/cal-v-345/free",
+        "calendar:freebusy/cal-v-345/free/*",
+        "calendar:freebusy/cal-v-901/free",
+        "calendar:freebusy/cal-v-901/free/*"
+       ],
+       "actions": [
+        "calendar.read"
+       ]
+      },
+      {
+       "resources": [
+        "hris:employee/v-345/level",
+        "hris:employee/v-345/level/*",
+        "hris:employee/v-901/level",
+        "hris:employee/v-901/level/*"
+       ],
+       "actions": [
+        "hris.read"
+       ]
+      }
+     ],
+     "exp": 5000,
+     "depth": 1,
+     "ceiling": "external_send"
+    },
+    "proof": {
+     "kid": "issuer-1-no-skew",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "edc9391238ce8f35afcbe0f145d0363ec014d4942e1f97fb2312807d174494e9b3dc46ec7ce34cd46a382d854b2a30737f39e45309b0302c6ca77a90e6d03f0f"
+    }
+   }
+  ],
+  "invocations": [
+   {
+    "t": 200,
+    "kind": "invocation",
+    "interpretation_ref": "a-ats",
+    "id": "i-1",
+    "declared": {
+     "resource": "ats:requisition/req-1042/applications/ats:application/a-778/interviews/ats:interview/i-354/interviewer",
+     "effect": "write_shared",
+     "action": "ats.interview.write"
+    },
+    "authority_ref": "d-1",
+    "actor": "did:aria:acme.example:scheduling-agent",
+    "proof": {
+     "kid": "aria-scheduling-agent-host-no-skew",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "0a6e3ac84404a1153f0e3cda4506a0bfbc201ee397248f4ba0be7492fdd3cee5a8e4b8e10425ab075d70d8fc00e235769f22ad91639cbc23fc703cd13fae8207"
+    }
+   },
+   {
+    "t": 300,
+    "kind": "invocation",
+    "interpretation_ref": "a-cal",
+    "id": "i-2",
+    "declared": {
+     "resource": "calendar:freebusy/cal-v-345/free",
+     "effect": "read",
+     "action": "calendar.read"
+    },
+    "authority_ref": "d-1",
+    "actor": "did:aria:acme.example:scheduling-agent",
+    "proof": {
+     "kid": "aria-scheduling-agent-host-no-skew",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "ecf9f2ea7ab93093efaff0f37cef6e6ead34738e65057534a85eeb84a77ec637ca1c0a8ddaa575a482344849f2bf731be17f82773227292a522b3e16932ff202"
+    }
+   },
+   {
+    "t": 400,
+    "kind": "invocation",
+    "interpretation_ref": "a-comm",
+    "id": "i-3",
+    "declared": {
+     "resource": "ats:requisition/req-1042/applications/ats:application/a-778/interviews/ats:interview/i-354",
+     "effect": "external_send",
+     "action": "communication.send_to_subject"
+    },
+    "authority_ref": "d-1",
+    "actor": "did:aria:acme.example:scheduling-agent",
+    "proof": {
+     "kid": "aria-scheduling-agent-host-no-skew",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "4fe6885a051b0d604bf41c191ee1928488de5ad14e1c06ad55b917232be821255a1570813b403c10e27929a8b15738c988b343688492ad69366519f927620907"
+    }
+   },
+   {
+    "t": 1500,
+    "kind": "invocation",
+    "interpretation_ref": "a-cal",
+    "id": "i-4",
+    "declared": {
+     "resource": "ats:requisition/req-1042/applications/ats:application/a-778/interviews/ats:interview/i-354",
+     "effect": "write_shared",
+     "action": "calendar.book"
+    },
+    "authority_ref": "d-1",
+    "actor": "did:aria:acme.example:scheduling-agent",
+    "proof": {
+     "kid": "aria-scheduling-agent-host-no-skew",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "064266fbdb349f1fe7b5958bc5399107c2773289732b2b802f9dc043a9ce479c6e6c142082f8ef44aa290faed801d6f125cdfb7db81f5b03306cc4b1331b1c07"
+    }
+   }
+  ],
+  "interpretations": [
+   {
+    "version": "v1",
+    "source": "curated",
+    "kind": "interpretation",
+    "id": "a-ats",
+    "adapter": "ats_api",
+    "proof": {
+     "kid": "aria-scheduling-agent-host-no-skew",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "21ff6886f6dd3211b66e683a97dadf7d2c7db1eb96898c80891ca40c866ba0aecf3c25c0795f6b4bfa2bbb4304b69781981cd54dcf5f3ec4136e17bee2969300"
+    }
+   },
+   {
+    "version": "v1",
+    "source": "curated",
+    "kind": "interpretation",
+    "id": "a-cal",
+    "adapter": "calendar_api",
+    "proof": {
+     "kid": "aria-scheduling-agent-host-no-skew",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "3042cb3bf345e8a67919315ccb74890556d3635cd562349782d8ef6d9098830f67249773905d064f0cd80293d1a11823ec2c9c41db4ea92ae50e1ff6d0e96c0c"
+    }
+   },
+   {
+    "version": "v1",
+    "source": "curated",
+    "kind": "interpretation",
+    "id": "a-comm",
+    "adapter": "comm_api",
+    "proof": {
+     "kid": "aria-scheduling-agent-host-no-skew",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "a8da0d63daad563bdc6fb09996a3f437370adb3083dd57a42db19376299dc21094b05328e6696be56a895f05f7082d1fa155a91a378fd246f4191c40422f9309"
+    }
+   }
+  ],
+  "effects": [
+   {
+    "observed_by": "service:ats.acme.example",
+    "kind": "effect",
+    "invocation": "i-1",
+    "id": "e-1",
+    "executed": {
+     "t": 201,
+     "resource": "ats:requisition/req-1042/applications/ats:application/a-778/interviews/ats:interview/i-354/interviewer",
+     "effect": "write_shared",
+     "action": "ats.interview.write"
+    },
+    "assurance": "L3",
+    "proof": {
+     "kid": "aria-ats-service-on-acme-no-skew",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "cdef0ac2efdde3b648428a9a28fcbc9ce1593a0d63b9837df6538adba9e0c5eaff3f3bfd3bafb00a703813c17d4a81d5a34f2adcca0efc44b1436fb67cc1090e"
+    }
+   },
+   {
+    "observed_by": "service:calendar.acme.example",
+    "kind": "effect",
+    "invocation": "i-2",
+    "id": "e-2",
+    "executed": {
+     "t": 301,
+     "resource": "calendar:freebusy/cal-v-345/free",
+     "effect": "read",
+     "action": "calendar.read"
+    },
+    "assurance": "L3",
+    "proof": {
+     "kid": "aria-calendar-service-no-skew",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "b1b9d857cd3320e8b984c2aaed1647994037bdfb36438f28c2cf8ee33195ae25685615e5abbd2169e4e388bdbcf36ea5d676bea05d1a9bc50a701d113e10710d"
+    }
+   },
+   {
+    "observed_by": "service:comm.acme.example",
+    "kind": "effect",
+    "invocation": "i-3",
+    "id": "e-3",
+    "executed": {
+     "t": 401,
+     "resource": "ats:requisition/req-1042/applications/ats:application/a-778/interviews/ats:interview/i-354",
+     "effect": "external_send",
+     "action": "communication.send_to_subject"
+    },
+    "assurance": "L3",
+    "proof": {
+     "kid": "aria-emailer-service-on-acme-no-skew",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "b50869d59cec97be0ac9e021b831955316a33c3ca87861c03b9855eac5e118bdffdb9b2392b648768e2bc51bd49b9ef999bedb5a4b07d65c35fd97c82cc1ec0c"
+    }
+   },
+   {
+    "observed_by": "service:mail.example",
+    "kind": "effect",
+    "invocation_digest": "1637acaeb314d8188ab747945342db7e43d7f30f3ac7c3adde8b62914396f947",
+    "invocation": "i-3",
+    "id": "e-3-mail",
+    "executed": {
+     "t": 401,
+     "resource": "ats:requisition/req-1042/applications/ats:application/a-778/interviews/ats:interview/i-354",
+     "released": [],
+     "effect": "external_send",
+     "action": "communication.send_to_subject"
+    },
+    "assurance": "L3",
+    "proof": {
+     "kid": "aria-mail-provider",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "f74dc249ffa594c6b08af3019259f15d2bfe2ea7fc88afce324e07e85ec21d8196ce10811eebdda54a0c897d8375e07b7a969a6c4810ce05b3adf54dc5b05301"
+    }
+   },
+   {
+    "observed_by": "service:calendar.acme.example",
+    "kind": "effect",
+    "invocation": "i-4",
+    "id": "e-4",
+    "executed": {
+     "t": 1501,
+     "resource": "ats:requisition/req-1042/applications/ats:application/a-778/interviews/ats:interview/i-354",
+     "effect": "write_shared",
+     "action": "calendar.book"
+    },
+    "assurance": "L3",
+    "proof": {
+     "kid": "aria-calendar-service-no-skew",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "56c528754c495e117e2752b6787522e64ad27c100c28b3ddc85c8efe80f0629fc6a3001c6d45ae301d12b08f5e6b7f32270ebfbce3a9aed34b3b7ab500f65f0a"
+    }
+   }
+  ],
+  "delegations": [
+   {
+    "parent": "m-1",
+    "kind": "delegation",
+    "id": "d-1",
+    "delegate": "did:aria:acme.example:scheduling-agent",
+    "claims": {
+     "grants": [
+      {
+       "resources": [
+        "ats:requisition/req-1042/applications/ats:application/a-778/interviews/ats:interview/i-354",
+        "ats:requisition/req-1042/applications/ats:application/a-778/interviews/ats:interview/i-354/*"
+       ],
+       "actions": [
+        "ats.read",
+        "ats.interview.write",
+        "calendar.book",
+        "communication.send_to_subject",
+        "hris.read",
+        "calendar.read"
+       ]
+      },
+      {
+       "resources": [
+        "ats:requisition/req-1042/applications/ats:application/a-778/candidate",
+        "ats:requisition/req-1042/applications/ats:application/a-778/candidate/*"
+       ],
+       "actions": [
+        "ats.read",
+        "hris.read"
+       ]
+      },
+      {
+       "resources": [
+        "ats:requisition/req-1042/panel",
+        "ats:requisition/req-1042/panel/*"
+       ],
+       "actions": [
+        "ats.read",
+        "hris.read",
+        "calendar.read"
+       ]
+      },
+      {
+       "resources": [
+        "calendar:freebusy/cal-v-345/free",
+        "calendar:freebusy/cal-v-345/free/*",
+        "calendar:freebusy/cal-v-901/free",
+        "calendar:freebusy/cal-v-901/free/*"
+       ],
+       "actions": [
+        "calendar.read"
+       ]
+      },
+      {
+       "resources": [
+        "hris:employee/v-345/level",
+        "hris:employee/v-345/level/*",
+        "hris:employee/v-901/level",
+        "hris:employee/v-901/level/*"
+       ],
+       "actions": [
+        "hris.read"
+       ]
+      }
+     ],
+     "exp": 4000,
+     "depth": 0,
+     "ceiling": "external_send"
+    },
+    "proof": {
+     "kid": "hr-lead-no-skew",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "e5d3422974cfef332c95a8de2b9c1a15b404658250f1353c6863d05e053691c041bf1a454b9307b73930e1794240e4ff039aff6e9deac9e47a43275c7bee2705"
+    }
+   }
+  ],
+  "amep_version": "0.3"
+ }
+}

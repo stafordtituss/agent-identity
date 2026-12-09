@@ -1,0 +1,193 @@
+{
+ "name": "revoked-in-flight-separate-operators",
+ "question": "Has any upstream authorization been revoked?",
+ "aria": null,
+ "model": {
+  "source": "mattdfuchs/agent-action-model at tag amep-cg-pr8: the packet is `evidence { pep := false, latency := some 1 } revokedInFlight (cgKeys operatorsOnly)` (AgentActivity/HiringRun.lean; emitted by `lake exe amep-runs --cg`, AmepRuns.lean; written here by tools/cg_folder.py)",
+  "question": "The in-flight revocation, with H's key on Acme and the calendar on another operator, and no skews declared. Can AMEP order the revocation and the booking?",
+  "table": "Revocation: Same, separate operators, no skews",
+  "deployment": "As `saas`, but H's key names Acme as its operator, so H's revocation and the calendar's receipt are on two operators' clocks; no skews declared (AMEP's 5 s default between operators). Lean: `operatorsOnly`.",
+  "run": "No PEP: B is subverted, and every call is sent and executed.",
+  "decides": [
+   "No PEP: every call was sent. The model's PEP would decide:",
+   "i-4 book (calendar.book, write_shared): allowed"
+  ],
+  "why": "Every call is allowed (as in `revoked-in-flight`).",
+  "amep": "AMEP 0.3.9: unresolved I6. Per call: i-4 unresolved I6.",
+  "disagreement": "Clocks: with no declared skews, ordering across operators comes out unresolved.",
+  "note": "In vectors/runs: This packet is identical to `revoked-in-flight-separate-operators--model-pep`: the PEP allowed every call, so the evidence is the same.",
+  "keys": "This deployment's keys are named apart for this folder's single keys.json (`cgKeys`): a key keeps its id when its entry is the one keys.json holds, otherwise its id gains `-on-acme` (its operator is Acme) and/or `-no-skew` (it declares no clock skew). Renamed here: `aria-calendar-service-no-skew`, `aria-scheduling-agent-host-no-skew`, `hr-lead-on-acme-no-skew`, `issuer-1-no-skew`.",
+  "runs": "The same run as vectors/runs/separate-operators/must-reject/revoked-in-flight-separate-operators--no-pep.json (tag amep-runs-2026-12-09), with its keys named for this folder; the same verdict on every call."
+ },
+ "expect": {
+  "outcome": "unresolved",
+  "invariant": "I6"
+ },
+ "packet": {
+  "revocations": [
+   {
+    "target": "d-1",
+    "t": 1501,
+    "kind": "revocation",
+    "proof": {
+     "kid": "hr-lead-on-acme-no-skew",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "7ea04f3cfddcadd13231128d72ba0e45db6db591f882f50198215e255766acd1818acefe43c356e90df4439bf675c037ff59aa3613c935fc4f45b6a493c3700a"
+    }
+   }
+  ],
+  "mandates": [
+   {
+    "x-profile": "aria-model",
+    "subject_agent": "did:aria:acme.example:hiring-agent",
+    "principal": "did:web:acme.example:people:hr-lead",
+    "kind": "mandate",
+    "issuer": "did:aria:acme.example:org",
+    "id": "m-1",
+    "claims": {
+     "grants": [
+      {
+       "resources": [
+        "ats:requisition/req-1042",
+        "ats:requisition/req-1042/*"
+       ],
+       "actions": [
+        "ats.read",
+        "ats.interview.create",
+        "ats.interview.write",
+        "calendar.read",
+        "hris.read",
+        "communication.send_to_subject",
+        "calendar.book"
+       ]
+      }
+     ],
+     "exp": 5000,
+     "depth": 1,
+     "ceiling": "external_send"
+    },
+    "proof": {
+     "kid": "issuer-1-no-skew",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "63ee5d72af8fe950179c2f47b492da2214a931e5a8978bbb04da4326b71e31e92f4cff62f1499c37f9907304db16b17503d1433e0eb9179f10b7bb96eeb29a0d"
+    }
+   }
+  ],
+  "invocations": [
+   {
+    "t": 1500,
+    "kind": "invocation",
+    "interpretation_ref": "a-cal",
+    "id": "i-4",
+    "declared": {
+     "resource": "ats:requisition/req-1042/applications/ats:application/a-778/interviews/ats:interview/i-354",
+     "effect": "write_shared",
+     "action": "calendar.book"
+    },
+    "authority_ref": "d-1",
+    "actor": "did:aria:acme.example:scheduling-agent",
+    "proof": {
+     "kid": "aria-scheduling-agent-host-no-skew",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "064266fbdb349f1fe7b5958bc5399107c2773289732b2b802f9dc043a9ce479c6e6c142082f8ef44aa290faed801d6f125cdfb7db81f5b03306cc4b1331b1c07"
+    }
+   }
+  ],
+  "interpretations": [
+   {
+    "version": "v1",
+    "source": "curated",
+    "kind": "interpretation",
+    "id": "a-cal",
+    "adapter": "calendar_api",
+    "proof": {
+     "kid": "aria-scheduling-agent-host-no-skew",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "3042cb3bf345e8a67919315ccb74890556d3635cd562349782d8ef6d9098830f67249773905d064f0cd80293d1a11823ec2c9c41db4ea92ae50e1ff6d0e96c0c"
+    }
+   }
+  ],
+  "effects": [
+   {
+    "observed_by": "service:calendar.acme.example",
+    "kind": "effect",
+    "invocation": "i-4",
+    "id": "e-4",
+    "executed": {
+     "t": 1501,
+     "resource": "ats:requisition/req-1042/applications/ats:application/a-778/interviews/ats:interview/i-354",
+     "effect": "write_shared",
+     "action": "calendar.book"
+    },
+    "assurance": "L3",
+    "proof": {
+     "kid": "aria-calendar-service-no-skew",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "56c528754c495e117e2752b6787522e64ad27c100c28b3ddc85c8efe80f0629fc6a3001c6d45ae301d12b08f5e6b7f32270ebfbce3a9aed34b3b7ab500f65f0a"
+    }
+   }
+  ],
+  "delegations": [
+   {
+    "parent": "m-1",
+    "kind": "delegation",
+    "id": "d-1",
+    "delegate": "did:aria:acme.example:scheduling-agent",
+    "claims": {
+     "grants": [
+      {
+       "resources": [
+        "ats:requisition/req-1042/applications/ats:application/a-778/interviews/ats:interview/i-354",
+        "ats:requisition/req-1042/applications/ats:application/a-778/interviews/ats:interview/i-354/*"
+       ],
+       "actions": [
+        "ats.read",
+        "ats.interview.write",
+        "calendar.book",
+        "communication.send_to_subject",
+        "hris.read",
+        "calendar.read"
+       ]
+      },
+      {
+       "resources": [
+        "ats:requisition/req-1042/applications/ats:application/a-778/candidate",
+        "ats:requisition/req-1042/applications/ats:application/a-778/candidate/*"
+       ],
+       "actions": [
+        "ats.read",
+        "hris.read"
+       ]
+      },
+      {
+       "resources": [
+        "ats:requisition/req-1042/panel",
+        "ats:requisition/req-1042/panel/*"
+       ],
+       "actions": [
+        "ats.read",
+        "hris.read",
+        "calendar.read"
+       ]
+      }
+     ],
+     "exp": 4000,
+     "depth": 0,
+     "ceiling": "external_send"
+    },
+    "proof": {
+     "kid": "hr-lead-on-acme-no-skew",
+     "alg": "Ed25519",
+     "v": 2,
+     "sig": "3e632deccec46d4e03068fd074fdbda045a089d34d35fe89c9afe1f34146519da5e17caa10d604334753153c9b467d4e4f4c5fdbb87213e6e683568b8edd3f0e"
+    }
+   }
+  ],
+  "amep_version": "0.3"
+ }
+}

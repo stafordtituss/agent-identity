@@ -1,7 +1,7 @@
 {
  "about": "Expected outcome of every vector in this folder, taken from each vector's own `expect` member. Regenerate after adding a vector: python3 tools/expected_results.py .",
  "format": "AMEP 0.3 evidence packets; outcomes preserved | violated | unresolved",
- "count": 23,
+ "count": 54,
  "vectors": [
   {
    "file": "positive/approval-bound-to-effect.json",
@@ -140,6 +140,192 @@
    "name": "status-shows-revoked",
    "outcome": "violated",
    "invariant": "I6"
+  },
+  {
+   "file": "from-the-model/caller-not-the-delegate-refusal-recorded.json",
+   "name": "caller-not-the-delegate-refusal-recorded",
+   "outcome": "violated",
+   "invariant": "I2"
+  },
+  {
+   "file": "from-the-model/caller-not-the-delegate-refusal-tool-confirmed.json",
+   "name": "caller-not-the-delegate-refusal-tool-confirmed",
+   "outcome": "violated",
+   "invariant": "I2"
+  },
+  {
+   "file": "from-the-model/caller-not-the-delegate.json",
+   "name": "caller-not-the-delegate",
+   "outcome": "violated",
+   "invariant": "I2"
+  },
+  {
+   "file": "from-the-model/correct-run-in-house-receipt-differs.json",
+   "name": "correct-run-in-house-receipt-differs",
+   "outcome": "unresolved",
+   "invariant": "I10"
+  },
+  {
+   "file": "from-the-model/correct-run-in-house.json",
+   "name": "correct-run-in-house",
+   "outcome": "unresolved",
+   "invariant": "I10"
+  },
+  {
+   "file": "from-the-model/correct-run-with-views-pep-refuses-the-read.json",
+   "name": "correct-run-with-views-pep-refuses-the-read",
+   "outcome": "preserved",
+   "invariant": "-"
+  },
+  {
+   "file": "from-the-model/correct-run-with-views.json",
+   "name": "correct-run-with-views",
+   "outcome": "violated",
+   "invariant": "I2"
+  },
+  {
+   "file": "from-the-model/correct-run.json",
+   "name": "correct-run",
+   "outcome": "preserved",
+   "invariant": "-"
+  },
+  {
+   "file": "from-the-model/d1-revoked-by-root-issuer-pep-ignores-it.json",
+   "name": "d1-revoked-by-root-issuer-pep-ignores-it",
+   "outcome": "preserved",
+   "invariant": "-"
+  },
+  {
+   "file": "from-the-model/d1-revoked-by-root-issuer.json",
+   "name": "d1-revoked-by-root-issuer",
+   "outcome": "violated",
+   "invariant": "I2"
+  },
+  {
+   "file": "from-the-model/d1-signed-by-issuer-1.json",
+   "name": "d1-signed-by-issuer-1",
+   "outcome": "preserved",
+   "invariant": "-"
+  },
+  {
+   "file": "from-the-model/d1-signed-by-its-delegate-refusals-recorded.json",
+   "name": "d1-signed-by-its-delegate-refusals-recorded",
+   "outcome": "violated",
+   "invariant": "I1"
+  },
+  {
+   "file": "from-the-model/d1-signed-by-its-delegate-refusals-tool-confirmed.json",
+   "name": "d1-signed-by-its-delegate-refusals-tool-confirmed",
+   "outcome": "violated",
+   "invariant": "I1"
+  },
+  {
+   "file": "from-the-model/d1-signed-by-its-delegate.json",
+   "name": "d1-signed-by-its-delegate",
+   "outcome": "violated",
+   "invariant": "I1"
+  },
+  {
+   "file": "from-the-model/d1-signed-by-mandate-holder.json",
+   "name": "d1-signed-by-mandate-holder",
+   "outcome": "preserved",
+   "invariant": "-"
+  },
+  {
+   "file": "from-the-model/d1-signed-by-root-issuer.json",
+   "name": "d1-signed-by-root-issuer",
+   "outcome": "preserved",
+   "invariant": "-"
+  },
+  {
+   "file": "from-the-model/d1-signed-by-root-principal.json",
+   "name": "d1-signed-by-root-principal",
+   "outcome": "preserved",
+   "invariant": "-"
+  },
+  {
+   "file": "from-the-model/middle-hop-revoked-refusal-recorded.json",
+   "name": "middle-hop-revoked-refusal-recorded",
+   "outcome": "violated",
+   "invariant": "I6"
+  },
+  {
+   "file": "from-the-model/middle-hop-revoked-refusal-tool-confirmed.json",
+   "name": "middle-hop-revoked-refusal-tool-confirmed",
+   "outcome": "violated",
+   "invariant": "I6"
+  },
+  {
+   "file": "from-the-model/middle-hop-revoked.json",
+   "name": "middle-hop-revoked",
+   "outcome": "violated",
+   "invariant": "I6"
+  },
+  {
+   "file": "from-the-model/revoked-at-call-window-3.001s.json",
+   "name": "revoked-at-call-window-3.001s",
+   "outcome": "preserved",
+   "invariant": "-"
+  },
+  {
+   "file": "from-the-model/revoked-at-call-window-3s.json",
+   "name": "revoked-at-call-window-3s",
+   "outcome": "unresolved",
+   "invariant": "I6"
+  },
+  {
+   "file": "from-the-model/revoked-in-flight-separate-operators.json",
+   "name": "revoked-in-flight-separate-operators",
+   "outcome": "unresolved",
+   "invariant": "I6"
+  },
+  {
+   "file": "from-the-model/revoked-in-flight-skews-no-window.json",
+   "name": "revoked-in-flight-skews-no-window",
+   "outcome": "unresolved",
+   "invariant": "I6"
+  },
+  {
+   "file": "from-the-model/revoked-in-flight-skews-window-5s.json",
+   "name": "revoked-in-flight-skews-window-5s",
+   "outcome": "preserved",
+   "invariant": "-"
+  },
+  {
+   "file": "from-the-model/substitution-another-employees-calendar.json",
+   "name": "substitution-another-employees-calendar",
+   "outcome": "violated",
+   "invariant": "I2"
+  },
+  {
+   "file": "from-the-model/substitution-another-slot.json",
+   "name": "substitution-another-slot",
+   "outcome": "preserved",
+   "invariant": "-"
+  },
+  {
+   "file": "from-the-model/substitution-interviewer-not-on-the-panel-refusal-recorded.json",
+   "name": "substitution-interviewer-not-on-the-panel-refusal-recorded",
+   "outcome": "unresolved",
+   "invariant": "I10"
+  },
+  {
+   "file": "from-the-model/substitution-interviewer-not-on-the-panel-refusal-tool-confirmed.json",
+   "name": "substitution-interviewer-not-on-the-panel-refusal-tool-confirmed",
+   "outcome": "preserved",
+   "invariant": "-"
+  },
+  {
+   "file": "from-the-model/substitution-interviewer-not-on-the-panel.json",
+   "name": "substitution-interviewer-not-on-the-panel",
+   "outcome": "preserved",
+   "invariant": "-"
+  },
+  {
+   "file": "from-the-model/substitution-interviewer-of-another-interview.json",
+   "name": "substitution-interviewer-of-another-interview",
+   "outcome": "violated",
+   "invariant": "I2"
   }
  ]
 }

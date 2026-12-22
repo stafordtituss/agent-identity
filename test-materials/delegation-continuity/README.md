@@ -142,3 +142,22 @@ ARIA identifies agents and their principals. These materials test the authority 
 ## Keys and data
 
 `keys.json` holds **public** test keys only, derived deterministically from public labels. They protect nothing and must not be reused. The folder contains no personal data: every identifier is fictitious.
+
+## Appendix: HORA-TAI organizational-accountability crosswalk
+
+Contributed by Islam Gouda; conceptual framework: HORA-TAI (Human and Organizational Readiness for Trusted Agentic AI).
+
+The verifier's outcome (`preserved`, `violated`, or `unresolved` with its gap) is the input these responsibilities act on.
+
+The four responsibilities, in Islam's words:
+
+1. **Delegation oversight:** The organizational responsibility for monitoring the continuing validity, scope and conditions of delegated authority, including material changes that may affect whether that authority remains appropriate to rely upon.
+2. **Evidence assessment:** The responsibility for determining whether available evidence is sufficiently relevant, current, complete and reliable to establish the validity of delegated authority at the relevant decision point.
+3. **Restriction and escalation:** The organizational authority to suspend, limit or withhold reliance on delegated authority when evidence or operating conditions raise unresolved concerns, and to escalate those concerns to the appropriate accountable decision-maker.
+4. **Resumption authorization:** The separate organizational authority to approve renewed reliance on delegated authority after the required evidence has been assessed and the conditions for resumption have been satisfied.
+
+Two boundaries, also in his words:
+
+> the authority to restrict or suspend reliance does not automatically confer authority to authorize its resumption. These may be assigned to different organizational roles, depending on the governance arrangements.
+
+> The four responsibilities describe organizational accountability surrounding the use of delegation evidence. They do not alter the verifier's technical outcome or introduce additional technical conformance requirements.

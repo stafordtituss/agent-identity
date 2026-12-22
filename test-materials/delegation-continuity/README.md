@@ -145,9 +145,9 @@ ARIA identifies agents and their principals. These materials test the authority 
 
 ## Appendix: HORA-TAI organizational-accountability crosswalk
 
-Contributed by Islam Gouda; conceptual framework: HORA-TAI (Human and Organizational Readiness for Trusted Agentic AI).
+Contributed by Dr. Islam Gouda; conceptual framework: HORA-TAI (Human and Organizational Readiness for Trusted Agentic AI).
 
-The verifier's outcome (`preserved`, `violated`, or `unresolved` with its gap) is the input these responsibilities act on.
+The verifier's technical outcome and any identified evidence gaps inform these organizational responsibilities; they do not determine the organizational decisions described below.
 
 The four responsibilities, in Islam's words:
 

@@ -149,14 +149,14 @@ Contributed by Dr. Islam Gouda; conceptual framework: HORA-TAI (Human and Organi
 
 The verifier's technical outcome and any identified evidence gaps inform these organizational responsibilities; they do not determine the organizational decisions described below.
 
-The four responsibilities, in Islam's words:
+The four responsibilities, in Dr. Islam Gouda's words:
 
 1. **Delegation oversight:** The organizational responsibility for monitoring the continuing validity, scope and conditions of delegated authority, including material changes that may affect whether that authority remains appropriate to rely upon.
 2. **Evidence assessment:** The responsibility for determining whether available evidence is sufficiently relevant, current, complete and reliable to establish the validity of delegated authority at the relevant decision point.
 3. **Restriction and escalation:** The organizational authority to suspend, limit or withhold reliance on delegated authority when evidence or operating conditions raise unresolved concerns, and to escalate those concerns to the appropriate accountable decision-maker.
 4. **Resumption authorization:** The separate organizational authority to approve renewed reliance on delegated authority after the required evidence has been assessed and the conditions for resumption have been satisfied.
 
-Two boundaries, also in his words:
+Two boundaries, also in Dr. Islam Gouda's words:
 
 > the authority to restrict or suspend reliance does not automatically confer authority to authorize its resumption. These may be assigned to different organizational roles, depending on the governance arrangements.
 
